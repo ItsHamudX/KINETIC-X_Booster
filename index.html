@@ -5,44 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KINETIC-X | Ultimate PC Booster</title>
     <style>
-        /* Modern Gaming-Design */
+        /* Modern Gaming-Design | KINETIC-X Edition */
         :root {
             --primary: #00ff88; /* Neon Grün */
             --secondary: #00ccff; /* Neon Blau */
-            --dark-bg: #0a0a0a;
-            --light-bg: #141414;
+            --dark-bg: #050505;
+            --light-bg: #0f0f0f;
+            --card-bg: #141414;
             --text-color: #ffffff;
-            --text-muted: #aaaaaa;
+            --text-muted: #888888;
         }
 
-        html {
-            scroll-behavior: smooth; /* Weiches Scrollen für das Menü */
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: var(--dark-bg);
             color: var(--text-color);
-            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            font-family: 'Segoe UI', Roboto, sans-serif;
             margin: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* --- NAVIGATION (OBEN) --- */
+        /* --- NAVIGATION --- */
         header {
-            background-color: rgba(10, 10, 10, 0.95);
+            background-color: rgba(5, 5, 5, 0.95);
             width: 100%;
             padding: 20px 0;
             position: fixed;
             top: 0;
-            left: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
         }
 
         nav {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -52,236 +51,166 @@
 
         .logo {
             color: var(--primary);
-            font-size: 1.5rem;
-            font-weight: bold;
+            font-size: 1.8rem;
+            font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: 0.3s;
-            text-transform: uppercase;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
             text-shadow: 0 0 10px var(--primary);
         }
 
-        /* --- HAUPTBEREICH (HERO) --- */
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 30px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        /* --- HERO AREA --- */
         .hero {
-            margin-top: 150px; /* Platz für das Menü */
-            background: var(--light-bg);
-            padding: 80px 40px;
-            border-radius: 20px;
-            border: 2px solid var(--primary);
-            box-shadow: 0 0 50px rgba(0, 255, 136, 0.2);
-            max-width: 700px;
+            margin-top: 120px;
+            width: 100%;
+            padding: 100px 20px;
             text-align: center;
-            width: 90%;
+            background: radial-gradient(circle at center, #111 0%, var(--dark-bg) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         h1 {
-            color: var(--primary);
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-            letter-spacing: 4px;
+            font-size: clamp(3rem, 10vw, 5rem);
+            color: white;
+            margin: 0;
             text-transform: uppercase;
-            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            letter-spacing: 5px;
+            font-weight: 900;
         }
+
+        h1 span { color: var(--primary); text-shadow: 0 0 30px var(--primary); }
 
         .subtitle {
             color: var(--secondary);
             font-size: 1.2rem;
-            margin-bottom: 50px;
+            margin: 10px 0 40px;
             font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        /* Haupt Download Button */
+        /* Key Zensur Box */
+        .status-box {
+            background: #000;
+            border: 1px solid var(--primary);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+        .key-hidden { color: var(--primary); font-weight: bold; background: #222; padding: 2px 8px; border-radius: 3px; }
+
+        /* Booster Image Preview */
+        .booster-img {
+            max-width: 650px;
+            width: 90%;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+            margin-bottom: 50px;
+            transition: 0.5s;
+        }
+        .booster-img:hover { transform: scale(1.02); box-shadow: 0 0 60px rgba(0, 255, 136, 0.5); }
+
         .btn-main {
             background: var(--primary);
             color: #000;
-            padding: 20px 60px;
-            border-radius: 10px;
+            padding: 22px 60px;
+            border-radius: 5px;
             text-decoration: none;
-            font-weight: bold;
-            font-size: 1.3rem;
+            font-weight: 900;
+            font-size: 1.5rem;
             transition: 0.3s;
-            display: inline-block;
             text-transform: uppercase;
-            border: none;
-            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
         }
 
-        .btn-main:hover {
-            background: #fff;
-            box-shadow: 0 0 30px #fff;
-            transform: scale(1.05);
-        }
+        .btn-main:hover { background: white; box-shadow: 0 0 40px white; transform: translateY(-3px); }
 
-        /* --- FEATURES SECTION --- */
-        .section {
-            width: 100%;
-            max-width: 1000px;
-            padding: 100px 20px;
-            text-align: center;
-        }
-
-        .section h2 {
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 50px;
-        }
-
-        #features h2 { color: var(--primary); }
-        #socials h2 { color: var(--secondary); }
-        #contact h2 { color: var(--secondary); }
+        /* --- FEATURES --- */
+        .section { width: 100%; max-width: 1100px; padding: 100px 20px; text-align: center; }
+        .section h2 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 60px; position: relative; }
+        .section h2::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--primary); }
 
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
-            text-align: left;
         }
 
         .feature-item {
-            background: var(--light-bg);
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+            text-align: left;
             transition: 0.3s;
         }
 
-        .feature-item:hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
-            transform: translateY(-5px);
-        }
+        .feature-item:hover { transform: translateY(-10px); background: #1a1a1a; }
+        .feature-item h3 { color: var(--primary); margin-top: 0; text-transform: uppercase; }
+        .feature-item p { color: var(--text-muted); line-height: 1.6; }
 
-        .feature-item span {
-            color: var(--primary);
-            font-size: 1.5rem;
-            font-weight: bold;
-            display: block;
-            margin-bottom: 15px;
-        }
-
-        .feature-item p {
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        /* --- SOCIAL MEDIA SECTION --- */
-        .social-buttons {
-            display: flex;
-            gap: 25px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
+        /* --- SOCIALS --- */
+        .social-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
         .btn-social {
             padding: 18px 40px;
-            border-radius: 8px;
+            border-radius: 5px;
             text-decoration: none;
             font-weight: bold;
-            font-size: 1.1rem;
             transition: 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: white;
             border: 2px solid;
             text-transform: uppercase;
         }
-
-        .btn-social:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px;
-        }
-
         .btn-youtube { border-color: #ff0000; color: #ff0000; }
         .btn-youtube:hover { background: #ff0000; color: white; box-shadow: 0 0 30px #ff0000; }
-        
-        .btn-tiktok { border-color: #ff0050; color: #ff0050; }
-        .btn-tiktok:hover { background: #ff0050; color: white; box-shadow: 0 0 30px #ff0050; }
+        .btn-tiktok { border-color: white; color: white; }
+        .btn-tiktok:hover { background: white; color: black; }
 
-        /* --- KONTAKT FORMULAR SECTION --- */
-        .contact-form {
+        /* --- CONTACT --- */
+        .contact-box {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 10px;
+            border: 1px solid var(--secondary);
             max-width: 600px;
             margin: 0 auto;
-            text-align: left;
         }
-
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 18px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: var(--light-bg);
-            color: var(--text-color);
-            font-family: inherit;
-            font-size: 1rem;
-            box-sizing: border-box; /* Wichtig für Padding */
+        .contact-box input, .contact-box textarea {
+            width: 100%; padding: 15px; margin-bottom: 20px; border-radius: 5px;
+            border: 1px solid #333; background: #000; color: white;
         }
-
-        .contact-form input:focus, .contact-form textarea:focus {
-            border-color: var(--secondary);
-            outline: none;
-            box-shadow: 0 0 15px var(--secondary);
-        }
-
-        .btn-contact {
-            background: var(--secondary);
-            color: #000;
-            padding: 18px 40px;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            transition: 0.3s;
-        }
-
-        .btn-contact:hover {
-            box-shadow: 0 0 20px var(--secondary);
-            background: #fff;
+        .btn-send {
+            width: 100%; background: var(--secondary); color: black; padding: 15px;
+            border: none; font-weight: bold; cursor: pointer; text-transform: uppercase;
         }
 
         /* --- FOOTER --- */
         footer {
-            width: 100%;
-            padding: 30px 0;
-            background: var(--light-bg);
-            text-align: center;
-            color: var(--text-muted);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: 50px;
+            width: 100%; padding: 50px 0; background: #000;
+            text-align: center; color: #444; font-size: 0.9rem;
+            border-top: 1px solid #111; margin-top: 100px;
         }
 
-        /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
+            .nav-links { display: none; }
             h1 { font-size: 2.5rem; }
-            .hero { padding: 40px 20px; }
-            .nav-links { display: none; } /* Menü auf Handy verstecken */
-            .social-buttons { flex-direction: column; width: 100%; max-width: 300px; margin: 0 auto; }
-            .btn-social { width: 100%; justify-content: center; }
         }
-
     </style>
 </head>
 <body>
@@ -298,60 +227,62 @@
     </header>
 
     <div class="hero">
-        <h1>KINETIC-X</h1>
-        <p class="subtitle">Ultimate System Overhaul & Game Optimization Tool</p>
+        <h1>KINETIC-X <span>ULTIMATE</span></h1>
+        <p class="subtitle">Next-Gen System & Game Optimization</p>
+
+        <div class="status-box">
+            USER: <span style="color:white">TUTORIAL</span> | 
+            KEY: <span class="key-hidden">██████</span> | 
+            SITZUNG: <span style="color:var(--secondary)">AKTIV</span>
+        </div>
+
+        <img src="https://via.placeholder.com/650x350/000000/00FF88?text=KINETIC-X+CORE+V1.2" alt="KINETIC-X Preview" class="booster-img">
 
         <a href="#" class="btn-main">JETZT DOWNLOADEN</a>
     </div>
 
     <div id="features" class="section">
-        <h2>Was kann KINETIC-X?</h2>
+        <h2>Premium Features</h2>
         <div class="feature-grid">
             <div class="feature-item">
-                <span>✓ FPS Boost</span>
-                <p>Optimiere Spiele-Einstellungen und reduziere Input-Lag für maximale Performance.</p>
+                <h3>🚀 FPS Controller</h3>
+                <p>Optimiert die Prozess-Priorität und deaktiviert unnötige Background-Apps für maximale Frames.</p>
             </div>
             <div class="feature-item">
-                <span>✓ System Cleaner</span>
-                <p>Lösche unnötigen Junk-Dateien, Cache und temporäre Daten für mehr Speicherplatz.</p>
+                <h3>🧹 Deep Cleaner</h3>
+                <p>Entfernt versteckten Windows-Müll, Cache und Telemetrie-Daten in Sekunden.</p>
             </div>
             <div class="feature-item">
-                <span>✓ Service Optimizer</span>
-                <p>Stoppe nicht benötigte Windows-Dienste, die im Hintergrund Ressourcen fressen.</p>
-            </div>
-            <div class="feature-item">
-                <span>✓ RAM & CPU Boost</span>
-                <p>Priorisiere deine Spiele und Anwendungen für eine flüssigere Nutzung.</p>
-            </div>
-            <div class="feature-item">
-                <span>✓ Privacy Tweaks</span>
-                <p>Deaktiviere Telemetrie- und Spionage-Dienste von Windows.</p>
+                <h3>🌐 Network Opti</h3>
+                <p>DNS-Flush und Throttling-Fix für einen stabileren Ping in Online-Games.</p>
             </div>
         </div>
     </div>
 
     <div id="socials" class="section">
-        <h2>Folge mir</h2>
+        <h2>Community</h2>
         <div class="social-buttons">
-            <a href="https://www.youtube.com/@ItsHamudX" target="_blank" class="btn-social btn-youtube">▶ ItsHamud X - YouTube</a>
-            <a href="https://www.tiktok.com/@itshamudx" target="_blank" class="btn-social btn-tiktok">🎵 ItsHamudX - TikTok</a>
+            <a href="https://www.youtube.com/@ItsHamudX" target="_blank" class="btn-social btn-youtube">YouTube</a>
+            <a href="https://www.tiktok.com/@itshamudx" target="_blank" class="btn-social btn-tiktok">TikTok</a>
         </div>
     </div>
 
     <div id="contact" class="section">
-        <h2>Fragen?</h2>
-        <p style="color: var(--text-muted); margin-bottom: 40px;">Schreib mir direkt über das Formular oder an: **kineticx00@gmail.com**</p>
-        
-        <form action="mailto:kineticx00@gmail.com" method="post" enctype="text/plain" class="contact-form">
-            <input type="text" name="name" placeholder="Dein Name" required>
-            <input type="email" name="email" placeholder="Deine E-Mail" required>
-            <textarea name="message" rows="6" placeholder="Deine Nachricht an mich..." required></textarea>
-            <button type="submit" class="btn-contact">NACHRICHT SENDEN</button>
-        </form>
+        <h2>Support</h2>
+        <div class="contact-box">
+            <p style="color:var(--secondary); font-weight:bold; margin-bottom:30px;">kineticx00@gmail.com</p>
+            <form action="mailto:kineticx00@gmail.com" method="post" enctype="text/plain">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="E-Mail" required>
+                <textarea rows="4" placeholder="Deine Nachricht"></textarea>
+                <button type="submit" class="btn-send">Nachricht senden</button>
+            </form>
+        </div>
     </div>
 
     <footer>
-        <p>&copy; 2024 KINETIC-X Booster. All rights reserved.</p>
+        <p>&copy; 2026 KINETIC-X PROJECT. Alle Rechte vorbehalten.</p>
+        <p>Created by ItsHamudX</p>
     </footer>
 
 </body>
